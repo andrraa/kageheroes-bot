@@ -1,7 +1,7 @@
 import { parseTimes } from './schedule.js';
 
 export const DEFAULT_SETTINGS = {
-  version: '2.6.1',
+  version: '2.6.2',
   channel: '108',
   httpHost: 'central.kageherostudio.com',
   httpPort: 80,
@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS = {
 export const DEFAULT_ACCOUNT = { id: 'main', email: '', password: '', servers: [], enabled: true };
 
 export const SETTABLE = {
-  version:      { type: 'string',  desc: 'game client version sent at login (e.g. 2.6.1)' },
+  version:      { type: 'string',  desc: 'game client version sent at login (e.g. 2.6.2)' },
   channel:      { type: 'string',  desc: 'channel id (default 108)' },
   claimAt:      { type: 'time',    desc: 'HH:MM claim semua quest (sebelum daily, default 01:00)' },
   claimEnabled: { type: 'bool',    desc: 'jalankan claim-all otomatis tiap hari (true/false)' },

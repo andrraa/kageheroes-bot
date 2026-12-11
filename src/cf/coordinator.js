@@ -78,8 +78,8 @@ export class AccountCoordinator extends DurableObject {
     const saved = this._getKv('settings', {});
     return {
       ...DEFAULT_SETTINGS,
-      ...saved,
-      enabledFeatures: { ...DEFAULT_SETTINGS.enabledFeatures, ...(saved.enabledFeatures || {}) },
+      ...(saved.version ? { version: saved.version } : {}),
+      enabledFeatures: { ...DEFAULT_SETTINGS.enabledFeatures },
     };
   }
 
@@ -182,7 +182,7 @@ export class AccountCoordinator extends DurableObject {
       server: Number(server),
       settings,
       log: (m) => this._log(m),
-      saveSettings: async (next) => this._setKv('settings', next),
+      saveSettings: async (next) => this._setKv('settings', { version: next.version }),
       onVersion: (v) =>
         this._notify(
           `🔄 <b>Update Versi Game</b>\nVersi otomatis naik ke <code>${esc(v)}</code>\n${this._fmtFooter()}`

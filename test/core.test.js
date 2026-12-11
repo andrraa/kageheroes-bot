@@ -5,8 +5,8 @@ import { GoldGuard } from '../src/bot/safety.js';
 import { ymd, hhmm, atTime, isWeekend, due, record } from '../src/schedule.js';
 import services from '../src/services/index.js';
 
-test('DEFAULT_SETTINGS starts at 2.6.1 and bumpVersion increments patch', () => {
-  assert.equal(DEFAULT_SETTINGS.version, '2.6.1');
+test('DEFAULT_SETTINGS starts at 2.6.2 and bumpVersion increments patch', () => {
+  assert.equal(DEFAULT_SETTINGS.version, '2.6.2');
   assert.equal(bumpVersion('2.6.1'), '2.6.2');
   assert.equal(bumpVersion('2.6.9'), '2.6.10');
   assert.equal(coerceSetting('digs', '5'), 5);

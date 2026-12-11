@@ -49,7 +49,7 @@ export default {
       const t0 = Date.now();
       const logs = [];
       let session = null;
-      const ver = url.searchParams.get('version') || env.GAME_VERSION || '2.6.1';
+      const ver = url.searchParams.get('version') || env.GAME_VERSION || '2.6.2';
       try {
         session = await connectGame(
           {

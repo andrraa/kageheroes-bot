@@ -11,39 +11,45 @@ Automated daily farming bot for Kage Heroes built for the **Cloudflare Workers F
 - **GoldGuard (R1):** Blocks gold-spending commands (`FORBIDDEN` list) and aborts the session immediately if `player.gold` decreases.
 - **Multi-Server Serialization:** Runs multiple servers (e.g. `45,47`) sequentially through a per-account mutex so concurrent logins do not kick each other.
 - **Plaintext WebSocket over `cloudflare:sockets`:** Uses `fetch()` on port `80` for HTTP login and raw TCP (`secureTransport: 'off'`) with a pure `Uint8Array` RFC 6455 codec for `games<N>:6000+N`.
-- **Auto Version Bump:** Starts at base version `2.6.1` and automatically increments and persists the patch version in Durable Object SQLite if the server rejects it with `type 39`.
+- **Auto Version Bump:** Starts at base version `2.6.2` and automatically increments and persists the patch version in Durable Object SQLite if the server rejects it with `type 39`.
 - **Notify-Only Telegram Integration:** Sends formatted status, completion, error, and gold-alert messages to a Telegram group or specific forum topic (`message_thread_id`).
 
 ## Prerequisites & Quick Start
 
 - **Node.js `>= 20`**
 - **Cloudflare account** (Free Plan works; SQLite Durable Objects enabled)
-- **Wrangler CLI** (`npx wrangler login`)
+- **Cloudflare CLI (`cf`)** (`cf auth login`)
 
-1. **Create your local Wrangler config** from the example template:
-
-   ```bash
-   cp wrangler.example.jsonc wrangler.jsonc
-   ```
-
-   Edit `vars` in `wrangler.jsonc` with your server list (`GAME_SERVER`), `TELEGRAM_CHAT_ID`, and `TELEGRAM_THREAD_ID`.
-
-2. **Set required secrets** (never stored in `wrangler.jsonc`):
+1. **Install dependencies:**
 
    ```bash
-   npx wrangler secret put SPIKE_SECRET
-   npx wrangler secret put GAME_EMAIL
-   npx wrangler secret put GAME_PASSWORD
-   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npm install
    ```
 
-3. **Deploy to Cloudflare Workers:**
+2. **Create your local Cloudflare config** from the example template:
 
    ```bash
-   npx wrangler deploy
+   cp cloudflare.config.example.ts cloudflare.config.ts
    ```
 
-4. **Verify notification & arm the scheduler:**
+   Edit `worker.env` in `cloudflare.config.ts` with your server list (`GAME_SERVER`), `TELEGRAM_CHAT_ID`, and `TELEGRAM_THREAD_ID`.
+
+3. **Set required secrets** (never stored in `cloudflare.config.ts`):
+
+   ```bash
+   cf workers secrets update SPIKE_SECRET --worker kageheroes-bot
+   cf workers secrets update GAME_EMAIL --worker kageheroes-bot
+   cf workers secrets update GAME_PASSWORD --worker kageheroes-bot
+   cf workers secrets update TELEGRAM_BOT_TOKEN --worker kageheroes-bot
+   ```
+
+4. **Deploy to Cloudflare Workers:**
+
+   ```bash
+   npm run deploy
+   ```
+
+5. **Verify notification & arm the scheduler:**
 
    ```bash
    curl -sS -X POST https://<your-worker>.<your-subdomain>.workers.dev/test-notify \
@@ -52,17 +58,17 @@ Automated daily farming bot for Kage Heroes built for the **Cloudflare Workers F
 
 ## Usage & Configuration
 
-### Environment Variables (`wrangler.jsonc` -> `vars`)
+### Environment Variables (`cloudflare.config.ts` -> `worker.env`)
 
 | Variable | Description | Example |
 |---|---|---|
 | `GAME_SERVER` | Comma-separated server IDs | `"45,47"` |
-| `GAME_VERSION` | Initial game client version | `"2.6.1"` |
+| `GAME_VERSION` | Initial game client version | `"2.6.2"` |
 | `GAME_HTTP_PORT` | Login HTTP port (`80` for cloud egress) | `"80"` |
 | `TELEGRAM_CHAT_ID` | Target Telegram chat or supergroup ID | `"-100xxxxxxxxxx"` |
 | `TELEGRAM_THREAD_ID` | Optional forum topic ID (`message_thread_id`) | `"1"` |
 
-### Worker Secrets (`wrangler secret put`)
+### Worker Secrets (`cf workers secrets update`)
 
 | Secret | Description |
 |---|---|
@@ -143,7 +149,7 @@ Run unit tests only:
 npm test
 ```
 
-Run locally with Wrangler:
+Run locally with Cloudflare CLI (`cf dev`):
 
 ```bash
 npm run dev
@@ -151,7 +157,7 @@ npm run dev
 
 ## Contributing
 
-1. Keep `wrangler.jsonc` and secrets untracked (`wrangler.example.jsonc` is the committed template).
+1. Keep `cloudflare.config.ts` and secrets untracked (`cloudflare.config.example.ts` is the committed template).
 2. Ensure `npm run check` passes before committing any changes.
 
 ## License

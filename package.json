@@ -6,10 +6,14 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "check": "for f in $(find src test -name '*.js'); do node --check \"$f\" || exit 1; done && npm test",
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "dev": "cf dev",
+    "deploy": "cf deploy"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "cf": "^1.1.0",
+    "wrangler": "^4.173.1"
   }
 }

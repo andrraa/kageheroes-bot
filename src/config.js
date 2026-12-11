@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS = {
   ramenTimes: '12:00,18:00',
   beastDaily: '20:00',
   beastWeekend: '15:00,20:00',
-  digs: 4,
+  digs: 5,
   whackGapMin: 5,
   schoolTrains: 3,
   schoolGapMin: 5,

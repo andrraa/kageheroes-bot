@@ -90,7 +90,7 @@ Automated daily farming bot for Kage Heroes built for the **Cloudflare Workers F
 | `streak.claim` | `01:00` | Claims daily streak reward |
 | `share.claim` | `01:00` | Claims daily share reward |
 | `arena.fight` | `01:00` | Runs arena battles up to `arenaFights` (`5`) |
-| `whack.dig` | `01:00` | Free digs (`4`/day), 5-minute cooldown via DO Alarm |
+| `whack.dig` | `01:00` | Free digs (`5`/day), 5-minute cooldown via DO Alarm |
 | `hut.capture` | `01:00` | Free basic captures (`5`/day), 5-minute cooldown via DO Alarm |
 | `school.train` | `01:00` | Free skill practices (`3`/day, empty slots only), 5-minute cooldown |
 | `gnw.war` | `01:00` | Great Ninja War free restart and fights |

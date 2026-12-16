@@ -1,7 +1,7 @@
 import { parseTimes } from './schedule.js';
 
 export const DEFAULT_SETTINGS = {
-  version: '2.6.2',
+  version: '2.6.3',
   channel: '108',
   httpHost: 'central.kageherostudio.com',
   httpPort: 80,
@@ -29,7 +29,7 @@ export const DEFAULT_SETTINGS = {
 export const DEFAULT_ACCOUNT = { id: 'main', email: '', password: '', servers: [], enabled: true };
 
 export const SETTABLE = {
-  version:      { type: 'string',  desc: 'game client version sent at login (e.g. 2.6.2)' },
+  version:      { type: 'string',  desc: 'game client version sent at login (e.g. 2.6.3)' },
   channel:      { type: 'string',  desc: 'channel id (default 108)' },
   claimAt:      { type: 'time',    desc: 'HH:MM claim semua quest (sebelum daily, default 01:00)' },
   claimEnabled: { type: 'bool',    desc: 'jalankan claim-all otomatis tiap hari (true/false)' },
@@ -50,14 +50,6 @@ export const SETTABLE = {
   floors:       { type: 'int', min: 0, desc: 'tower floors per menara (0 = sebanyak yang diizinkan)' },
   retries:      { type: 'int', min: 1, max: 50, desc: 'tower: kalah N kali lalu keluar' },
 };
-
-export function bumpVersion(version) {
-  const parts = String(version || '').split('.');
-  const patch = Number(parts[parts.length - 1]);
-  if (parts.length < 2 || !Number.isFinite(patch)) return null;
-  parts[parts.length - 1] = String(patch + 1);
-  return parts.join('.');
-}
 
 export function coerceSetting(key, raw) {
   const spec = SETTABLE[key];

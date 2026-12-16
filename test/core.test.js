@@ -1,14 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_SETTINGS, bumpVersion, coerceSetting } from '../src/config.js';
+import { DEFAULT_SETTINGS, coerceSetting } from '../src/config.js';
 import { GoldGuard } from '../src/bot/safety.js';
 import { ymd, hhmm, atTime, isWeekend, due, record } from '../src/schedule.js';
 import services from '../src/services/index.js';
 
-test('DEFAULT_SETTINGS starts at 2.6.2 and bumpVersion increments patch', () => {
-  assert.equal(DEFAULT_SETTINGS.version, '2.6.2');
-  assert.equal(bumpVersion('2.6.1'), '2.6.2');
-  assert.equal(bumpVersion('2.6.9'), '2.6.10');
+test('DEFAULT_SETTINGS uses version 2.6.3 and coerces settings', () => {
+  assert.equal(DEFAULT_SETTINGS.version, '2.6.3');
   assert.equal(coerceSetting('digs', '5'), 5);
   assert.throws(() => coerceSetting('digs', '99'));
 });

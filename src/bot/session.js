@@ -1,24 +1,10 @@
 import { connectGame } from '../platform/protocol-cf.js';
-import { bumpVersion } from '../config.js';
 import { GoldGuard } from './safety.js';
-
-export const MAX_VERSION_BUMPS = 3;
 
 export async function login(ctx, cfg) {
   const log = (...a) => ctx.log(...a);
-  for (let bump = 0; ; bump++) {
-    cfg.version = ctx.settings.version;
-    try {
-      return await connectGame(cfg, log);
-    } catch (e) {
-      const next = bump < MAX_VERSION_BUMPS && e.code === 'version' && bumpVersion(ctx.settings.version);
-      if (!next) throw e;
-      log(`! versi ${ctx.settings.version} ditolak server (type 39) - coba ${next}`);
-      ctx.settings.version = next;
-      if (typeof ctx.saveSettings === 'function') await ctx.saveSettings(ctx.settings);
-      if (typeof ctx.onVersion === 'function') ctx.onVersion(next);
-    }
-  }
+  cfg.version = ctx.settings.version;
+  return connectGame(cfg, log);
 }
 
 export async function withSession(ctx, label, fn) {

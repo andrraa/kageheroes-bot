@@ -12,7 +12,7 @@ export default defineConfig({
 		],
 		env: {
 			GAME_SERVER: bindings.text("1,2"),
-			GAME_VERSION: bindings.text("2.6.2"),
+			GAME_VERSION: bindings.text("2.6.3"),
 			GAME_HTTP_PORT: bindings.text("80"),
 			TELEGRAM_CHAT_ID: bindings.text("-100xxxxxxxxxx"),
 			TELEGRAM_THREAD_ID: bindings.text("1"),

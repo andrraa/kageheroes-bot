@@ -11,7 +11,7 @@ Automated daily farming bot for Kage Heroes built for the **Cloudflare Workers F
 - **GoldGuard (R1):** Blocks gold-spending commands (`FORBIDDEN` list) and aborts the session immediately if `player.gold` decreases.
 - **Multi-Server Serialization:** Runs multiple servers (e.g. `45,47`) sequentially through a per-account mutex so concurrent logins do not kick each other.
 - **Plaintext WebSocket over `cloudflare:sockets`:** Uses `fetch()` on port `80` for HTTP login and raw TCP (`secureTransport: 'off'`) with a pure `Uint8Array` RFC 6455 codec for `games<N>:6000+N`.
-- **Configurable Game Version:** Reads the client version directly from the `GAME_VERSION` Cloudflare Worker variable (default `2.6.3`).
+- **Configurable Game Version:** Reads the client version directly from the `GAME_VERSION` Cloudflare Worker variable (default `2.6.4`).
 - **Notify-Only Telegram Integration:** Sends formatted status, completion, error, and gold-alert messages to a Telegram group or specific forum topic (`message_thread_id`).
 
 ## Prerequisites & Quick Start
@@ -63,7 +63,7 @@ Automated daily farming bot for Kage Heroes built for the **Cloudflare Workers F
 | Variable | Description | Example |
 |---|---|---|
 | `GAME_SERVER` | Comma-separated server IDs | `"45,47"` |
-| `GAME_VERSION` | Game client version sent at login | `"2.6.3"` |
+| `GAME_VERSION` | Game client version sent at login | `"2.6.4"` |
 | `GAME_HTTP_PORT` | Login HTTP port (`80` for cloud egress) | `"80"` |
 | `TELEGRAM_CHAT_ID` | Target Telegram chat or supergroup ID | `"-100xxxxxxxxxx"` |
 | `TELEGRAM_THREAD_ID` | Optional forum topic ID (`message_thread_id`) | `"1"` |

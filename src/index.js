@@ -49,13 +49,14 @@ export default {
       const t0 = Date.now();
       const logs = [];
       let session = null;
-      const ver = url.searchParams.get('version') || env.GAME_VERSION || '2.6.3';
+      const ver = url.searchParams.get('version') || env.GAME_VERSION || '2.6.4';
+      const server = (url.searchParams.get('server') || String(env.GAME_SERVER).split(',')[0]).trim();
       try {
         session = await connectGame(
           {
             email: env.GAME_EMAIL,
             password: env.GAME_PASSWORD,
-            server: env.GAME_SERVER,
+            server,
             httpPort: Number(env.GAME_HTTP_PORT || 80),
             version: ver,
           },
@@ -66,7 +67,7 @@ export default {
         return Response.json({
           ok: true,
           ms: Date.now() - t0,
-          server: env.GAME_SERVER,
+          server,
           version: ver,
           name: player.name || null,
           lv: player.lv || null,
